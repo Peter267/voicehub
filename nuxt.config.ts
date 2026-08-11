@@ -13,37 +13,13 @@ try {
   console.warn('解析 NUXT_PUBLIC_SEO_CONFIG 失败，请检查 JSON 格式:', e)
 }
 
-const siteTitle =
-  customSeoConfig.title || process.env.NUXT_PUBLIC_SITE_TITLE || 'VoiceHub校园广播站点歌系统'
-const siteShortName = customSeoConfig.shortName || '校园广播'
+const siteTitle = customSeoConfig.title || process.env.NUXT_PUBLIC_SITE_TITLE || 'Melo 个人音乐'
+const siteShortName = customSeoConfig.shortName || 'Melo'
 const siteDescription =
-  customSeoConfig.description ||
-  process.env.NUXT_PUBLIC_SITE_DESCRIPTION ||
-  '校园广播站点歌系统 - 让你的声音被听见'
+  customSeoConfig.description || process.env.NUXT_PUBLIC_SITE_DESCRIPTION || '干净、自由的个人在线音乐播放器'
 const siteLogo = customSeoConfig.logo || process.env.NUXT_PUBLIC_SITE_LOGO || '/themes/ClassicDark/logo.svg'
 
-const readNumberEnv = (value: string | undefined, fallback: number): number => {
-  if (!value) return fallback
-  const parsed = Number(value)
-  if (!Number.isFinite(parsed)) return fallback
-
-  // For unit-interval settings (for example, Sentry sample rates), reject
-  // out-of-range environment values and fall back to the safe default.
-  if (fallback >= 0 && fallback <= 1) {
-    return parsed >= 0 && parsed <= 1 ? parsed : fallback
-  }
-
-  return parsed
-}
-
 const ssrInlineLyricPackages = ['@applemusic-like-lyrics/lyric']
-
-const backendSentryDsnDefault =
-  'https://2fca0c8a939c8909e02c082ec847e8e8@o4508946125619200.ingest.de.sentry.io/4511244961448016'
-const frontendSentryDsnDefault =
-  'https://3c4fe5353816bcdce36e7cc28703c8fa@o4508946125619200.ingest.de.sentry.io/4511244934774864'
-const sentryRuntimeEnabled = process.env.NODE_ENV === 'production'
-const jwtSecret = process.env.JWT_SECRET || ''
 
 // 构造绝对路径 Logo URL 用于 SEO 标签，如果没有 host，则回退为相对路径
 const host = process.env.NUXT_PUBLIC_HOST
@@ -78,7 +54,6 @@ export default defineNuxtConfig({
   },
   modules: [
     '@unocss/nuxt',
-    '@vite-pwa/nuxt',
     ...(process.env.NODE_ENV === 'development' || process.env.npm_lifecycle_event?.includes('lint')
       ? ['@nuxt/eslint']
       : [])
@@ -571,62 +546,13 @@ export default defineNuxtConfig({
 
   // 配置运行时配置
   runtimeConfig: {
-    // 服务器私有键（不会暴露到客户端）
-    jwtSecret,
-    // Redis配置（可选）
-    redisUrl: process.env.REDIS_URL || '',
-    sentry: {
-      dsn: process.env.SENTRY_DSN || backendSentryDsnDefault,
-      environment: process.env.SENTRY_ENVIRONMENT || process.env.NODE_ENV || 'development',
-      release:
-        process.env.SENTRY_RELEASE ||
-        process.env.VERCEL_GIT_COMMIT_SHA ||
-        process.env.COMMIT_REF ||
-        '',
-      tracesSampleRate: readNumberEnv(process.env.SENTRY_TRACES_SAMPLE_RATE, 0.1),
-      enabled: sentryRuntimeEnabled
-    },
     // 公共键（会暴露到客户端）
     public: {
       host: process.env.NUXT_PUBLIC_HOST || '', // 用于 CORS 和反向代理的主机名验证
       apiBase: '/api',
-      oauth: {
-        github: !!process.env.GITHUB_CLIENT_ID,
-        casdoor: !!process.env.CASDOOR_CLIENT_ID,
-        google: !!process.env.GOOGLE_CLIENT_ID
-      },
       siteTitle,
       siteLogo,
-      siteDescription,
-      isNetlify: process.env.NETLIFY === 'true',
-      sentry: {
-        dsn: process.env.NUXT_PUBLIC_SENTRY_DSN || frontendSentryDsnDefault,
-        environment:
-          process.env.NUXT_PUBLIC_SENTRY_ENVIRONMENT ||
-          process.env.SENTRY_ENVIRONMENT ||
-          process.env.NODE_ENV ||
-          'development',
-        release:
-          process.env.NUXT_PUBLIC_SENTRY_RELEASE ||
-          process.env.SENTRY_RELEASE ||
-          process.env.VERCEL_GIT_COMMIT_SHA ||
-          process.env.COMMIT_REF ||
-          '',
-        tracesSampleRate: readNumberEnv(
-          process.env.NUXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE ||
-            process.env.SENTRY_TRACES_SAMPLE_RATE,
-          0.1
-        ),
-        replaysSessionSampleRate: readNumberEnv(
-          process.env.NUXT_PUBLIC_SENTRY_REPLAYS_SESSION_SAMPLE_RATE,
-          0
-        ),
-        replaysOnErrorSampleRate: readNumberEnv(
-          process.env.NUXT_PUBLIC_SENTRY_REPLAYS_ON_ERROR_SAMPLE_RATE,
-          0
-        ),
-        enabled: sentryRuntimeEnabled
-      }
+      siteDescription
     }
   },
 
@@ -775,42 +701,6 @@ export default defineNuxtConfig({
         headers: {
           'Cache-Control': 'public, max-age=31536000, immutable'
         }
-      },
-      // 认证相关页面不缓存
-      '/login': {
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-          Pragma: 'no-cache',
-          Expires: '0'
-        }
-      },
-      '/dashboard': {
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-          Pragma: 'no-cache',
-          Expires: '0'
-        }
-      },
-      '/change-password': {
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-          Pragma: 'no-cache',
-          Expires: '0'
-        }
-      },
-      '/auth/**': {
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-          Pragma: 'no-cache',
-          Expires: '0'
-        }
-      },
-      '/notification-settings': {
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-          Pragma: 'no-cache',
-          Expires: '0'
-        }
       }
     },
     // 根据部署环境调整配置
@@ -824,7 +714,7 @@ export default defineNuxtConfig({
         }
       : process.env.NETLIFY
         ? {
-            // Netlify 环境：确保 Drizzle 正确打包
+            // Netlify 环境：确保 AMLL 正确打包
             experimental: {
               wasm: true
             }
@@ -838,7 +728,6 @@ export default defineNuxtConfig({
   vite: {
     plugins: [wasm(), topLevelAwait()],
     optimizeDeps: {
-      include: ['drizzle-orm'],
       exclude: [
         '@applemusic-like-lyrics/vue',
         '@applemusic-like-lyrics/lyric',
@@ -858,8 +747,6 @@ export default defineNuxtConfig({
             if (id.includes('@lucide/vue')) return 'icons'
             if (id.includes('@pixi')) return 'pixi'
             if (id.includes('@applemusic-like-lyrics')) return 'lyric-engine'
-            if (id.includes('drizzle-orm') || id.includes('postgres')) return 'database'
-            if (id.includes('xlsx') || id.includes('jspdf') || id.includes('jszip')) return 'office'
           }
         }
       }
@@ -868,48 +755,7 @@ export default defineNuxtConfig({
     assetsInclude: ['**/*.wasm'],
     // SSR配置
     ssr: {
-      noExternal: [
-        ...(process.env.VERCEL ? [] : ['drizzle-orm', 'postgres']),
-        ...ssrInlineLyricPackages
-      ]
+      noExternal: [...ssrInlineLyricPackages]
     }
-  },
-
-  pwa: {
-    registerType: 'autoUpdate',
-    manifest: {
-      name: siteTitle,
-      short_name: siteShortName,
-      description: siteDescription,
-      theme_color: '#111111',
-      background_color: '#111111',
-      display: 'standalone',
-      orientation: 'portrait',
-      scope: '/',
-      start_url: '/',
-      icons: [
-        {
-          src: '/assets/logo.png',
-          sizes: '128x128',
-          type: 'image/png',
-          purpose: 'any'
-        },
-        {
-          src: '/assets/logo-144.png',
-          sizes: '144x144',
-          type: 'image/png',
-          purpose: 'any'
-        }
-      ]
-    },
-    workbox: {
-      navigateFallback: null,
-      globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}']
-    },
-    devOptions: {
-      enabled: true,
-      type: 'module'
-    },
-    injectRegister: 'auto'
   }
 })
