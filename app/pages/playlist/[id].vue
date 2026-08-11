@@ -1,6 +1,6 @@
 <template>
   <div class="playlist-page">
-    <LoadingState v-if="loading" :title="music.value.loading" />
+    <LoadingState v-if="loading" :title="music.loading" />
     <div v-else-if="error" class="page-error">
       <Icon name="alert-circle" :size="32" style="opacity: 0.4" />
       <p>{{ error }}</p>
@@ -24,15 +24,15 @@
         </div>
 
         <div class="header-info">
-          <h1 class="pl-name">{{ detail.name || music.value.navDiscover }}</h1>
+          <h1 class="pl-name">{{ detail.name || music.navDiscover }}</h1>
           <div class="pl-meta">
             <span v-if="creator" class="pl-creator">{{ creator }}</span>
-            <span class="pl-meta-item">{{ music.value.my.songs(trackCount) }}</span>
+            <span class="pl-meta-item">{{ music.my.songs(trackCount) }}</span>
             <span v-if="playCount > 0" class="pl-meta-item">{{ formatCount(playCount) }} 次播放</span>
           </div>
           <button class="play-all-btn" @click="playAll">
             <Icon name="play" :size="16" />
-            {{ music.value.playAll }}
+            {{ music.playAll }}
           </button>
         </div>
       </header>

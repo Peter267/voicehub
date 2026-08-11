@@ -7,7 +7,7 @@
         <input
           v-model="keyword"
           type="text"
-          :placeholder="music.value.searchPlaceholder"
+          :placeholder="music.searchPlaceholder"
           class="search-input"
           autofocus
         >
@@ -32,17 +32,17 @@
 
     <!-- 搜索结果 -->
     <div class="results">
-      <LoadingState v-if="searching" :title="music.value.searching" />
+      <LoadingState v-if="searching" :title="music.searching" />
       <div v-else-if="error" class="result-error">
         <Icon name="alert-circle" :size="32" style="opacity: 0.4" />
         <p>{{ error }}</p>
       </div>
       <div v-else-if="results.length > 0">
         <div class="results-header">
-          <span class="result-count">{{ music.value.resultsCount.replace('{0}', String(results.length)) }}</span>
+          <span class="result-count">{{ music.resultsCount.replace('{0}', String(results.length)) }}</span>
           <button class="play-all-btn" @click="playAll">
             <Icon name="play" :size="16" />
-            {{ music.value.playAll }}
+            {{ music.playAll }}
           </button>
         </div>
         <div class="song-list">
@@ -57,11 +57,11 @@
       </div>
       <div v-else-if="hasSearched" class="result-empty">
         <Icon name="music" :size="40" style="opacity: 0.3" />
-        <p>{{ music.value.noResults }}</p>
+        <p>{{ music.noResults }}</p>
       </div>
       <div v-else class="result-empty result-idle">
         <Icon name="search" :size="40" style="opacity: 0.25" />
-        <p>{{ music.value.searchHint }}</p>
+        <p>{{ music.searchHint }}</p>
       </div>
     </div>
   </div>

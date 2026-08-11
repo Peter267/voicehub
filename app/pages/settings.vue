@@ -1,9 +1,9 @@
 <template>
   <div class="settings-page">
-    <h1 class="page-title">{{ music.value.settings.title }}</h1>
+    <h1 class="page-title">{{ music.settings.title }}</h1>
 
     <div class="setting-group">
-      <h2 class="group-title">{{ music.value.settings.theme }}</h2>
+      <h2 class="group-title">{{ music.settings.theme }}</h2>
       <div class="option-list">
         <button
           v-for="themeOption in theme.themes"
@@ -19,26 +19,26 @@
     </div>
 
     <div class="setting-group">
-      <h2 class="group-title">{{ music.value.settings.language }}</h2>
+      <h2 class="group-title">{{ music.settings.language }}</h2>
       <div class="option-list">
         <button
           v-if="isFollowingSystem"
           class="option-item active"
           @click="followSystemLocale"
         >
-          <span class="option-label">{{ common.value.followSystem }}</span>
+          <span class="option-label">{{ common.followSystem }}</span>
           <Icon name="check" :size="16" />
         </button>
         <button
           v-for="localeOption in supportedLocales"
           :key="localeOption.code"
           class="option-item"
-          :class="{ active: !isFollowingSystem && currentLocale.value === localeOption.code }"
+          :class="{ active: !isFollowingSystem && currentLocale === localeOption.code }"
           @click="selectLocale(localeOption.code)"
         >
           <span class="option-label">{{ localeOption.label }}</span>
           <Icon
-            v-if="!isFollowingSystem && currentLocale.value === localeOption.code"
+            v-if="!isFollowingSystem && currentLocale === localeOption.code"
             name="check"
             :size="16"
           />
@@ -47,7 +47,7 @@
     </div>
 
     <div class="setting-group">
-      <h2 class="group-title">{{ music.value.settings.quality }}</h2>
+      <h2 class="group-title">{{ music.settings.quality }}</h2>
       <div class="quality-list">
         <div v-for="platform in qualityPlatforms" :key="platform" class="quality-group">
           <span class="quality-platform">{{ platformLabel(platform) }}</span>

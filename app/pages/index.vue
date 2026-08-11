@@ -20,7 +20,7 @@
       <div class="right-section">
         <div class="text-content animate-in-right">
           <h1 class="brand-title">Melo</h1>
-          <p class="brand-subtitle">{{ music.value.welcomeSubtitle }}</p>
+          <p class="brand-subtitle">{{ music.welcomeSubtitle }}</p>
         </div>
 
         <div class="info-group animate-in-right-delay">

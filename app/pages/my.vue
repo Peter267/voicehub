@@ -1,6 +1,6 @@
 <template>
   <div class="my-page">
-    <h1 class="page-title">{{ music.value.navMy }}</h1>
+    <h1 class="page-title">{{ music.navMy }}</h1>
 
     <!-- 分类 Tab -->
     <div class="tabs">
@@ -19,7 +19,7 @@
     <template v-if="activeTab === 'favorites'">
       <div v-if="favorites.length === 0" class="empty-state">
         <Icon name="heart" :size="40" style="opacity: 0.3" />
-        <p>{{ music.value.my.emptyFavorites }}</p>
+        <p>{{ music.my.emptyFavorites }}</p>
       </div>
       <div v-else class="song-list">
         <SongRow
@@ -43,13 +43,13 @@
         >
           <div class="pl-cover">
             <Icon name="list-music" :size="24" />
-            <span class="pl-count">{{ music.value.my.songs(pl.songs.length) }}</span>
+            <span class="pl-count">{{ music.my.songs(pl.songs.length) }}</span>
           </div>
           <span class="pl-name">{{ pl.name }}</span>
         </button>
         <button class="pl-card pl-card-new" @click="createPlaylist">
           <Icon name="plus" :size="24" />
-          <span class="pl-name">{{ music.value.songRow.newPlaylist }}</span>
+          <span class="pl-name">{{ music.songRow.newPlaylist }}</span>
         </button>
       </div>
     </template>
@@ -58,7 +58,7 @@
     <template v-else>
       <div v-if="history.length === 0" class="empty-state">
         <Icon name="history" :size="40" style="opacity: 0.3" />
-        <p>{{ music.value.my.emptyHistory }}</p>
+        <p>{{ music.my.emptyHistory }}</p>
       </div>
       <div v-else class="song-list">
         <SongRow

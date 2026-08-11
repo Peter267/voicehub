@@ -2,25 +2,25 @@
   <div class="discover-page">
     <!-- 顶部 Hero + 搜索 -->
     <header class="page-hero">
-      <h1 class="page-title">{{ music.value.discoverTitle }}</h1>
-      <p class="page-subtitle">{{ music.value.discoverSubtitle }}</p>
+      <h1 class="page-title">{{ music.discoverTitle }}</h1>
+      <p class="page-subtitle">{{ music.discoverSubtitle }}</p>
 
       <form class="hero-search" @submit.prevent="doSearch">
         <Icon name="search" :size="20" class="search-icon" />
         <input
           v-model="keyword"
           type="text"
-          :placeholder="music.value.searchPlaceholder"
+          :placeholder="music.searchPlaceholder"
           class="search-input"
         >
-        <button type="submit" class="search-btn">{{ music.value.search }}</button>
+        <button type="submit" class="search-btn">{{ music.search }}</button>
       </form>
     </header>
 
     <!-- 推荐歌单 -->
     <section class="section">
-      <h2 class="section-title">{{ music.value.recommended }}</h2>
-      <LoadingState v-if="loading" :title="music.value.loading" />
+      <h2 class="section-title">{{ music.recommended }}</h2>
+      <LoadingState v-if="loading" :title="music.loading" />
       <div v-else class="card-grid">
         <PlaylistCard
           v-for="item in recommended"
@@ -35,7 +35,7 @@
     <!-- 热门歌单 -->
     <section class="section">
       <div class="section-header">
-        <h2 class="section-title">{{ music.value.hotPlaylists }}</h2>
+        <h2 class="section-title">{{ music.hotPlaylists }}</h2>
         <div class="cat-chips">
           <button
             v-for="cat in categories"
@@ -48,7 +48,7 @@
           </button>
         </div>
       </div>
-      <LoadingState v-if="loadingHot" :title="music.value.loading" />
+      <LoadingState v-if="loadingHot" :title="music.loading" />
       <div v-else class="card-grid">
         <PlaylistCard
           v-for="item in hotPlaylists"
