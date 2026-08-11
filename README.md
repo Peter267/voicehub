@@ -736,7 +736,7 @@ VoiceHub/
 │       ├── nix.yml            # Nix 构建校验
 │       └── update-nix-pnpm-hash.yml # 自动同步 pnpmDeps 哈希
 ├── app/                       # Nuxt 4 应用主目录
-│   ├── app.vue                # 应用入口文件
+│   ├── app.vue                # 应用入口文件（NuxtLayout + NuxtPage）
 │   ├── assets/                # 静态资源目录
 │   │   └── css/               # CSS样式文件
 │   │       ├── components.css      # 组件样式
@@ -751,86 +751,25 @@ VoiceHub/
 │   │       ├── variables.css      # 全局基础样式与媒体查询
 │   │       ├── year-review.css    # 年度回顾样式
 │   │       └── themes/            # 主题目录
-│   │           ├── dark.css         # 深色主题设计变量
-│   │           ├── light.css        # 亮色主题设计变量
-│   │           └── ModernLight.css # 现代浅色主题设计变量
+│   │           ├── ClassicDark.css  # 深色主题设计变量
+│   │           ├── ClassicLight.css # 亮色主题设计变量
+│   │           └── ModernLight.css  # 现代浅色主题设计变量
 │   ├── components/            # Vue组件目录
-│   │   ├── Account/           # 账号管理组件
-│   │   │   └── SocialBindings.vue     # 社交账号绑定（邮箱/MeoW）
-│   │   ├── Admin/             # 管理员功能组件
-│   │   │   ├── ApiKeyManager.vue      # API密钥管理
-│   │   │   ├── BackupAutoSettings.vue # 自动备份设置
-│   │   │   ├── BackupManager.vue      # 数据库备份管理
-│   │   │   ├── BatchUpdateModal.vue   # 批量更新模态框
-│   │   │   ├── BlacklistManager.vue   # 黑名单管理
-│   │   │   ├── CardCodesManager.vue   # 点歌券管理
-│   │   │   ├── DataAnalysisPanel.vue  # 数据分析面板
-│   │   │   ├── DatabaseManager.vue    # 数据库管理
-│   │   │   ├── EmailTemplateManager.vue # 邮件模板管理
-│   │   │   ├── MusicSourceController.vue # 音源控制管理
-│   │   │   ├── NotificationHistory.vue # 通知发送历史与用户已读明细
-│   │   │   ├── NotificationSender.vue # 通知发送管理
-│   │   │   ├── OAuthConfigManager.vue # OAuth 配置管理
-│   │   │   ├── OverviewDashboard.vue  # 管理概览仪表板
-│   │   │   ├── PlayTimeManager.vue    # 播放时间管理
-│   │   │   ├── ProviderConfigSection.vue # OAuth 提供商配置组件
-│   │   │   ├── RequestTimeManager.vue # 点歌时间管理
-│   │   │   ├── ScheduleForm.vue       # 排期表单
-│   │   │   ├── ScheduleItemPrint.vue  # 排期项目打印
-│   │   │   ├── ScheduleManager.vue    # 排期管理
-│   │   │   ├── SchedulePlaylistFilterModal.vue # 排期歌单过滤器
-│   │   │   ├── SchedulePrinter.vue    # 排期打印功能
-│   │   │   ├── ScheduleTablePrint.vue # 排期表格打印功能
-│   │   │   ├── SemesterManager.vue    # 学期管理
-│   │   │   ├── Sidebar.vue            # 管理后台侧边栏
-│   │   │   ├── SiteConfigManager.vue  # 站点配置管理
-│   │   │   ├── SmtpManager.vue        # SMTP邮件服务管理
-│   │   │   ├── SongDownloadDialog.vue # 歌曲下载弹窗
-│   │   │   ├── SongManagement.vue     # 歌曲管理
-│   │   │   ├── SubmissionRemarkDialog.vue # 投稿备注弹窗
-│   │   │   ├── UserManager.vue        # 用户管理
-│   │   │   ├── UserSongsModal.vue     # 用户歌曲查看弹窗
-│   │   │   └── VotersModal.vue        # 投票人员查看弹窗
 │   │   ├── AMLL/              # Apple Music-Like Lyrics组件
 │   │   │   └── LyricPlayer.vue # AMLL歌词播放器
-│   │   ├── Auth/              # 认证相关组件
-│   │   │   ├── Providers/     # 第三方登录提供商组件
-│   │   │   │   ├── Casdoor/   # Casdoor登录组件
-│   │   │   │   │   └── Icon.vue # Casdoor图标
-│   │   │   │   ├── GitHub/    # GitHub登录组件
-│   │   │   │   │   └── Icon.vue # GitHub图标
-│   │   │   │   └── Google/    # Google登录组件
-│   │   │   │       └── Icon.vue # Google图标
-│   │   │   ├── ChangePasswordForm.vue # 修改密码表单
-│   │   │   ├── LoginForm.vue         # 登录表单
-│   │   │   ├── OAuthBindingCard.vue  # OAuth绑定卡片
-│   │   │   ├── CaptchaInput.vue      # 图形验证码输入组件
-│   │   │   ├── TurnstileWidget.vue   # Cloudflare Turnstile验证组件
-│   │   │   ├── OAuthButtons.vue      # OAuth登录按钮组
-│   │   │   ├── TwoFactorSetup.vue    # 双重认证设置组件
-│   │   │   └── TwoFactorVerify.vue   # 双重认证验证组件
-│   │   ├── Common/            # 通用组件
-│   │   │   └── UserSearchModal.vue   # 用户搜索弹窗
-│   │   ├── Notifications/     # 通知系统组件
-│   │   │   └── NotificationSettings.vue # 通知设置
+│   │   ├── Music/             # 音乐播放器组件（Melo）
+│   │   │   ├── FullPlayer.vue      # 全屏播放页
+│   │   │   ├── LogoMark.vue        # 品牌Logo
+│   │   │   ├── MiniPlayerBar.vue   # 迷你播放栏
+│   │   │   ├── NeteaseLoginModal.vue # 网易云扫码登录弹窗
+│   │   │   ├── PlaylistCard.vue    # 歌单卡片
+│   │   │   ├── PlaylistDrawer.vue  # 播放队列抽屉
+│   │   │   ├── QQMusicLoginModal.vue # QQ音乐扫码登录弹窗
+│   │   │   └── SongRow.vue         # 歌曲行
 │   │   ├── Player/            # 播放器相关组件
 │   │   │   └── PlayerLyric/   # 播放器歌词子组件
 │   │   │       ├── AMLyric.vue        # Apple Music风格歌词
 │   │   │       └── DefaultLyric.vue   # 默认风格歌词
-│   │   ├── Songs/             # 歌曲相关组件
-│   │   │   ├── AlbumDetailsModal.vue   # 网易云音乐专辑详情弹窗
-│   │   │   ├── BilibiliEpisodesModal.vue # Bilibili剧集选择弹窗
-│   │   │   ├── DuplicateSongModal.vue # 重复歌曲处理对话框
-│   │   │   ├── ImportSongsModal.vue   # 导入歌曲弹窗
-│   │   │   ├── NeteaseLoginModal.vue  # 网易云音乐登录弹窗
-│   │   │   ├── NeteaseUploadDialog.vue # 网易云云盘上传弹窗
-│   │   │   ├── PlaylistSelectionModal.vue # 歌单选择弹窗
-│   │   │   ├── PodcastEpisodesModal.vue # 播客节目弹窗
-│   │   │   ├── QQMusicLoginModal.vue # QQ音乐登录弹窗
-│   │   │   ├── RecentSongsModal.vue   # 最近播放弹窗
-│   │   │   ├── RequestForm.vue        # 点歌表单
-│   │   │   ├── ScheduleList.vue       # 排期列表展示
-│   │   │   └── SongList.vue           # 歌曲列表
 │   │   ├── UI/                # 通用UI组件
 │   │   │   ├── AudioPlayer/   # 音频播放器组件模块
 │   │   │   │   ├── AudioElement.vue   # 音频元素组件
@@ -851,98 +790,53 @@ VoiceHub/
 │   │   │   │   ├── Popover.vue        # 弹出框组件
 │   │   │   │   ├── SearchFilter.vue   # 搜索过滤组件
 │   │   │   │   └── StatCard.vue       # 统计卡片组件
+│   │   │   ├── AppLoadingScreen.vue   # 启动加载屏幕组件
 │   │   │   ├── AppleMusicLyrics.vue   # 类Apple Music风格歌词显示组件
 │   │   │   ├── AudioPlayer.vue        # 主音频播放器组件
-│   │   │   ├── BilibiliIframeModal.vue # Bilibili视频预览弹窗
 │   │   │   ├── ConfirmDialog.vue      # 确认对话框
-│   │   │   ├── Icon.vue               # 图标组件
-│   │   │   ├── ImportantNotificationModal.vue # 重要通知全屏弹窗
+│   │   │   ├── Icon.vue               # 内联SVG图标组件（Melo 自定义图标集）
 │   │   │   ├── LyricsModal.vue        # 全屏歌词模态框组件
 │   │   │   ├── MarqueeText.vue        # 滚动文本显示组件
 │   │   │   ├── Notification.vue       # 单个通知组件
 │   │   │   ├── NotificationContainer.vue # 通知容器组件
 │   │   │   ├── PageTransition.vue     # 页面过渡动画
-│   │   │   ├── ProgressBar.vue        # 进度条组件
-│   │   │   ├── AppLoadingScreen.vue   # 启动加载屏幕组件
-│   │   │   ├── SongComments.vue       # 网易云音乐评论组件
-│   │   │   └── WarpCanvas.vue         # 动态画布背景组件
-│   │   ├── year-review/       # 年度回顾组件
-│   │   └── SiteFooter.vue         # 站点页脚
+│   │   │   └── ProgressBar.vue        # 进度条组件
 │   ├── composables/           # Vue 3 组合式API
-│   │   ├── useAdmin.ts         # 管理员功能hooks
-│   │   ├── useAudioPlayer.ts   # 音频播放器hooks
-│   │   ├── useAudioPlayerControl.ts # 音频播放器控制hooks
-│   │   ├── useAudioPlayerEnhanced.ts # 增强音频播放器hooks
-│   │   ├── useAudioPlayerSync.ts # 音频播放器同步hooks
+│   │   ├── useAudioPlayer.ts   # 全局播放器状态（单例）
+│   │   ├── useAudioPlayerControl.ts # 播放器控制hooks
+│   │   ├── useAudioPlayerEnhanced.ts # 增强播放器hooks
 │   │   ├── useAudioQuality.ts  # 音质管理hooks
 │   │   ├── useAudioVisualizer.ts # 音频可视化hooks
-│   │   ├── useAuth.ts          # 认证功能hooks
 │   │   ├── useBackgroundRenderer.ts # 背景渲染hooks
-│   │   ├── useBilibiliPreview.ts # Bilibili视频预览hooks
-│   │   ├── useErrorHandler.ts  # 错误处理hooks
-│   │   ├── useImportantNotification.ts # 重要通知全局状态与已读处理
+│   │   ├── useFavorites.ts     # 本地收藏/歌单/播放历史（localStorage）
 │   │   ├── useLocaleText.ts   # i18n 文案访问与服务端错误码本地化hooks
 │   │   ├── useLyricManager.ts  # 歌词管理hooks
 │   │   ├── useLyricPlayer.ts   # 类Apple Music风格歌词播放器hooks
-│   │   ├── useLyrics.ts        # 歌词功能hooks
 │   │   ├── useLyricSettings.ts # 歌词设置hooks
+│   │   ├── useLyrics.ts        # 歌词功能hooks
 │   │   ├── useMediaSession.ts  # 媒体会话API hooks
-│   │   ├── useMusicSources.ts    # 音乐源管理hooks
-│   │   ├── useMusicWebSocket.ts  # 音乐WebSocket hooks
-│   │   ├── useNotifications.ts # 通知功能hooks
-│   │   ├── usePlatformConfig.ts    # 平台管理配置hooks
-│   │   ├── usePermissions.ts   # 权限管理hooks
-│   │   ├── usePasswordStrength.ts # 密码强度检测hooks
-│   │   ├── useProgress.ts      # 进度管理hooks
-│   │   ├── useProgressEvents.ts # 进度事件hooks
-│   │   ├── useRequestDedup.ts  # 请求去重hooks
+│   │   ├── useMusicSources.ts    # 多音源搜索与故障转移
+│   │   ├── usePlatformConfig.ts    # 平台配置（静态默认值）
+│   │   ├── usePlayerUI.ts      # 播放器 UI 状态（全屏页/队列抽屉）
 │   │   ├── useSafeLocale.ts    # 安全 i18n 文本包装hooks
-│   │   ├── useSemesters.ts     # 学期管理hooks
-│   │   ├── useSiteConfig.js    # 站点配置hooks
 │   │   ├── useSongPlayer.ts    # 歌曲播放器hooks
-│   │   ├── useSongs.ts         # 歌曲管理hooks
 │   │   ├── useSyncedTime.ts    # 服务器时间对时hooks
-│   │   ├── useToast.ts         # Toast提示hooks
-│   │   └── useUserFilters.ts  # 用户过滤器hooks
-│   ├── drizzle/               # 数据库相关
-│   │   ├── db.ts               # 数据库连接
-│   │   ├── schema.ts           # 数据库模型
-│   │   └── migrations/         # 数据库迁移文件
-│   │       ├── *.sql           # Drizzle 迁移脚本
-│   │       └── meta/           # Drizzle 迁移快照
+│   │   ├── useTheme.ts         # 主题hooks
+│   │   └── useToast.ts         # Toast提示hooks
 │   ├── layouts/               # 布局组件
-│   │   └── default.vue         # 默认布局模板
-│   ├── middleware/            # 中间件
-│   │   └── auth.global.ts      # 全局认证中间件
+│   │   └── default.vue         # 默认布局（侧边导航 + 播放器壳）
 │   ├── pages/                 # 页面组件（Nuxt 4路由）
-│   │   ├── account/           # 账户管理页面
-│   │   │   └── index.vue      # 账户中心（绑定管理）
-│   │   ├── auth/              # 认证相关页面
-│   │   │   └── error.vue      # 认证错误页面
-│   │   ├── change-password.vue # 修改密码页面
-│   │   ├── dashboard.vue       # 用户仪表盘
-│   │   ├── forgot-password.vue # 找回密码页面
-│   │   ├── index.vue           # 首页
-│   │   ├── login.vue           # 登录页面
-│   │   ├── notification-settings.vue # 通知设置页面
-│   │   ├── reset-password.vue  # 重置密码页面
-│   │   └── year-review.vue     # 年度回顾页面
+│   │   ├── index.vue           # 欢迎页（品牌动画 + 启动加载）
+│   │   ├── discover.vue        # 发现音乐（推荐/热门歌单）
+│   │   ├── search.vue          # 多平台搜索
+│   │   ├── my.vue              # 我的音乐（收藏/歌单/历史）
+│   │   ├── settings.vue        # 设置（主题/语言/音质）
+│   │   └── playlist/           # 歌单详情
+│   │       └── [id].vue        # 歌单歌曲列表
 │   ├── plugins/               # Nuxt插件
-│   │   ├── auth.client.ts      # 客户端认证插件
-│   │   ├── auth.server.ts      # 服务端认证插件
 │   │   ├── locale.ts           # 语言初始化与SSR同步插件
+│   │   ├── theme.client.ts     # 主题初始化插件
 │   │   └── time-sync.client.ts # 客户端服务器时间对时插件
-│   ├── public/                # 静态文件目录
-│   │   ├── images/            # 图片资源
-│   │   │   └── beian.png      # 备案图标
-│   │   ├── themes/            # 主题图片（按主题分目录，仅 SVG 随主题切换）
-│   │   │   ├── dark/          # 暗色主题图片
-│   │   │   │   ├── logo.svg   # SVG格式Logo（首页/登录页等）
-│   │   │   │   ├── search.svg # 搜索图标
-│   │   │   │   └── thumbs-up.svg # 点赞图标
-│   │   │   └── light/         # 亮色主题图片（结构与 dark 完全相同）
-│   │   ├── favicon.ico        # 网站图标
-│   │   └── robots.txt         # 搜索引擎爬虫配置
 │   └── utils/                 # 工具函数
 │       ├── core/              # 核心工具
 │       │   └── security.ts    # 安全相关工具
@@ -963,9 +857,9 @@ VoiceHub/
 │       ├── debounce.ts       # 防抖工具
 │       ├── lyricAdapter.ts    # 歌词适配器
 │       ├── markdown.js        # Markdown工具
-│       ├── musicSources.ts    # 音乐源配置
+│       ├── musicSources.ts    # 音乐源配置（白名单/音源列表）
 │       ├── musicUrl.ts        # 音乐URL处理
-│       ├── platforms.ts       # 平台元数据共享（白名单/显示名/图标）
+│       ├── platforms.ts       # 平台元数据共享（白名单/显示名）
 │       ├── sentryUpstreamMusicErrors.ts # Sentry 上游音源错误过滤
 │       ├── neteaseApi.ts      # 网易云音乐API
 │       ├── oauth-register.ts  # OAuth注册工具
@@ -974,487 +868,56 @@ VoiceHub/
 │       ├── timeUtils.ts       # 时间工具
 │       ├── webauthn.js        # WebAuthn浏览器兼容工具
 │       └── url.ts             # URL处理工具
-├── server/                # 服务端代码
-│   ├── api/                # API路由
-│   │   ├── admin/          # 管理员API
-│   │   │   ├── api-keys/            # API密钥管理API
-│   │   │   │   ├── [id].delete.ts   # 删除API密钥
-│   │   │   │   ├── [id].get.ts      # 获取API密钥详情
-│   │   │   │   ├── [id].put.ts      # 更新API密钥
-│   │   │   │   ├── index.get.ts     # 获取API密钥列表
-│   │   │   │   ├── index.post.ts    # 创建API密钥
-│   │   │   │   └── logs.get.ts      # API使用日志
-│   │   │   ├── backup/              # 备份管理API
-│   │   │   │   ├── delete/          # 删除备份子目录
-│   │   │   │   │   └── [filename].delete.ts
-│   │   │   │   ├── download/        # 下载备份子目录
-│   │   │   │   │   └── [filename].get.ts
-│   │   │   │   ├── auto-config.get.ts   # 获取自动备份配置
-│   │   │   │   ├── auto-config.put.ts   # 更新自动备份配置
-│   │   │   │   ├── clear.post.ts    # 清空备份历史
-│   │   │   │   ├── download.get.ts  # 下载备份
-│   │   │   │   ├── export.post.ts   # 创建备份
-│   │   │   │   ├── history.get.ts   # 获取备份历史
-│   │   │   │   ├── history-clear.post.ts # 清空备份历史记录
-│   │   │   │   ├── list.get.ts      # 获取备份列表
-│   │   │   │   ├── restore-chunk.post.ts # 恢复备份分片
-│   │   │   │   ├── restore.post.ts  # 恢复备份
-│   │   │   │   ├── test-email.post.ts  # 测试邮件发送
-│   │   │   │   ├── test-s3.post.ts     # 测试 S3 连接
-│   │   │   │   ├── test-telegram.post.ts # 测试 Telegram Bot
-│   │   │   │   ├── test-webdav.post.ts  # 测试 WebDAV 连接
-│   │   │   │   └── upload.post.ts   # 上传备份文件
-│   │   │   ├── blacklist/           # 黑名单管理API
-│   │   │   │   ├── [id].delete.ts   # 删除黑名单项
-│   │   │   │   ├── [id].patch.ts    # 更新黑名单项
-│   │   │   │   ├── index.get.ts     # 获取黑名单列表
-│   │   │   │   └── index.post.ts    # 添加黑名单项
-│   │   │   ├── card-codes/          # 点歌券管理API
-│   │   │   │   ├── [id].put.ts      # 更新单张点歌券
-│   │   │   │   ├── create.post.ts   # 创建点歌券
-│   │   │   │   ├── delete.post.ts   # 删除点歌券
-│   │   │   │   ├── export.get.ts    # 导出点歌券
-│   │   │   │   ├── index.get.ts     # 获取点歌券列表
-│   │   │   │   ├── redeem-logs.get.ts # 获取点歌券日志
-│   │   │   │   └── update.post.ts   # 批量更新点歌券
-│   │   │   ├── database/            # 数据库管理API
-│   │   │   │   ├── cleanup.post.ts  # 数据库清理
-│   │   │   │   ├── performance.get.ts # 数据库性能监控
-│   │   │   │   ├── pool-status.get.ts # 连接池状态
-│   │   │   │   ├── reset.post.ts    # 重置数据库
-│   │   │   │   └── status.get.ts    # 数据库状态
-│   │   │   ├── db-status.get.ts     # 数据库状态检查
-│   │   │   ├── email-templates/     # 邮件模板管理API
-│   │   │   │   ├── index.delete.ts  # 删除邮件模板
-│   │   │   │   ├── index.get.ts     # 获取邮件模板列表
-│   │   │   │   ├── index.post.ts    # 创建/更新邮件模板
-│   │   │   │   └── preview.post.ts  # 预览邮件模板
-│   │   │   ├── fix-sequence.post.ts # 修复数据库序列
-│   │   │   ├── notifications/       # 管理员通知API
-│   │   │   │   ├── history/         # 通知批次明细API
-│   │   │   │   │   ├── [batchId].delete.ts # 删除通知批次
-│   │   │   │   │   ├── [batchId].get.ts # 查询批次用户已读明细
-│   │   │   │   │   └── [batchId].put.ts # 修改通知批次
-│   │   │   │   ├── history.get.ts   # 查询按发送批次归类的通知历史
-│   │   │   │   └── send.post.ts     # 发送通知
-│   │   │   ├── play-times/          # 播放时间管理API
-│   │   │   │   ├── [id].ts          # 播放时间操作
-│   │   │   │   ├── index.post.ts    # 创建播放时间
-│   │   │   │   └── index.ts         # 播放时间列表
-│   │   │   ├── replay-requests/     # 重播申请管理API
-│   │   │   │   ├── index.get.ts     # 获取重播申请列表
-│   │   │   │   └── reject.post.ts   # 拒绝重播申请
-│   │   │   ├── request-times/       # 点歌时间管理API
-│   │   │   │   ├── [id].ts          # 点歌时间操作
-│   │   │   │   ├── index.post.ts    # 创建点歌时间
-│   │   │   │   └── index.ts         # 点歌时间列表
-│   │   │   ├── schedule/            # 排期管理API
-│   │   │   │   ├── bulk-publish.post.ts # 批量发布排期
-│   │   │   │   ├── copy.post.ts     # 复制排期到指定日期
-│   │   │   │   ├── draft.post.ts    # 保存排期草稿
-│   │   │   │   ├── full.get.ts      # 获取完整排期数据（包含草稿）
-│   │   │   │   ├── move-date.post.ts # 排期日期迁移
-│   │   │   │   ├── publish.post.ts  # 发布排期草稿
-│   │   │   │   ├── remove.post.ts   # 移除排期
-│   │   │   │   └── sequence.post.ts # 更新排期顺序
-│   │   │   ├── schedule.post.ts     # 创建排期
-│   │   │   ├── semesters/           # 学期管理API
-│   │   │   │   ├── [id].delete.ts   # 删除学期
-│   │   │   │   ├── [id].put.ts      # 更新学期
-│   │   │   │   ├── index.get.ts     # 获取学期列表
-│   │   │   │   ├── index.post.ts    # 创建学期
-│   │   │   │   └── set-active.post.ts # 设置活跃学期
-│   │   │   ├── smtp/                # SMTP邮件服务API
-│   │   │   │   ├── reload.post.ts   # 重新加载SMTP配置
-│   │   │   │   ├── test-connection.post.ts # 测试SMTP连接
-│   │   │   │   └── test-email.post.ts # 发送测试邮件
-│   │   │   ├── songs/               # 管理员歌曲管理API
-│   │   │   │   ├── delete.post.ts   # 删除歌曲
-│   │   │   │   ├── mark-played.post.ts  # 标记歌曲已播放
-│   │   │   │   └── reject.post.ts  # 驳回歌曲
-│   │   │   ├── stats.get.ts         # 统计数据
-│   │   │   ├── activities.get.ts    # 活动管理API
-│   │   │   ├── stats/               # 详细统计API
-│   │   │   │   ├── active-users.get.ts # 活跃用户统计
-│   │   │   │   ├── realtime.get.ts  # 实时统计
-│   │   │   │   ├── semester-comparison.get.ts # 学期对比统计
-│   │   │   │   ├── top-songs.get.ts # 热门歌曲统计
-│   │   │   │   ├── trends.get.ts    # 趋势分析
-│   │   │   │   └── user-engagement.get.ts # 用户参与度统计
-│   │   │   ├── system-settings/     # 系统设置API
-│   │   │   │   ├── env-oauth-import.post.ts # 导入环境变量OAuth配置
-│   │   │   │   ├── env-oauth.get.ts # 获取环境变量OAuth配置
-│   │   │   │   ├── index.post.ts    # 更新系统设置
-│   │   │   │   ├── index.ts         # 获取系统设置
-│   │   │   │   └── secretMask.ts    # 密钥脱敏工具
-│   │   │   └── users/               # 用户管理API
-│   │   │       ├── [id]/            # 用户详情操作子目录
-│   │   │       │   ├── reset-password.post.ts # 重置用户密码
-│   │   │       │   ├── songs.get.ts     # 获取用户点歌记录
-│   │   │       │   ├── status-logs.get.ts # 获取用户状态变更日志
-│   │   │       │   └── status.put.ts    # 更新用户状态
-│   │   │       ├── [id].delete.ts   # 删除用户
-│   │   │       ├── [id].put.ts      # 更新用户
-│   │   │       ├── [id].get.ts      # 用户详情
-│   │   │       ├── batch-grade-update.post.ts # 批量年级更新
-│   │   │       ├── batch-status.put.ts # 批量状态更新
-│   │   │       ├── batch-update.post.ts # 批量更新用户
-│   │   │       ├── batch.post.ts    # 批量操作用户
-│   │   │       ├── index.get.ts     # 获取用户列表
-│   │   │       ├── index.post.ts    # 创建用户
-│   │   │       ├── index.ts         # 用户管理
-│   │   │       ├── options.ts       # 用户管理选项
-│   │   │       └── status-logs.get.ts # 用户状态日志
-│   │   ├── api-enhanced/          # 网易云音乐API
-│   │   │   └── netease/           # 网易云增强接口代理
-│   │   │       └── [...path].ts   # 转发网易云API请求
-│   │   ├── auth/           # 认证API
-│   │   │   ├── captcha.get.ts         # 图形验证码
-│   │   │   ├── oauth-register-options.get.ts # OAuth注册选项
-│   │   │   ├── 2fa/             # 2FA验证API
-│   │   │   │   ├── send-email.post.ts # 发送2FA验证邮件
-│   │   │   │   └── verify.post.ts     # 验证2FA代码
-│   │   │   ├── webauthn/      # WebAuthn 相关 API
-│   │   │   │   ├── login/     # 登录验证
-│   │   │   │   │   ├── options.post.ts   # 获取登录 Challenge
-│   │   │   │   │   └── verify.post.ts    # 验证登录签名
-│   │   │   │   ├── register/  # 设备注册
-│   │   │   │   │   ├── options.get.ts    # 获取注册 Challenge
-│   │   │   │   │   └── verify.post.ts    # 验证注册签名
-│   │   │   │   └── rename.post.ts    # 重命名设备
-│   │   │   ├── [provider]/           # OAuth提供商路由
-│   │   │   │   ├── callback.get.ts   # OAuth回调处理
-│   │   │   │   └── index.get.ts      # OAuth授权跳转
-│   │   │   ├── bind.post.ts          # 绑定社交账号
-│   │   │   ├── change-password.post.ts # 修改密码
-│   │   │   ├── forgot-password.post.ts # 找回密码
-│   │   │   ├── identities.get.ts     # 获取已绑定身份列表
-│   │   │   ├── login.post.ts        # 用户登录
-│   │   │   ├── logout.post.ts       # 用户登出
-│   │   │   ├── oauth-register.post.ts # OAuth用户注册
-│   │   │   ├── reset-password.post.ts # 重置密码
-│   │   │   ├── set-initial-password.post.ts # 设置初始密码
-│   │   │   ├── unbind.post.ts        # 解绑社交账号
-│   │   │   └── verify.get.ts        # 验证Token并获取用户信息
-│   │   ├── bilibili/       # Bilibili相关API
-│   │   │   ├── playurl.get.ts       # 获取播放链接
-│   │   │   └── search.get.ts        # Bilibili视频搜索
-│   │   ├── blacklist/      # 黑名单API
-│   │   │   └── check.post.ts        # 检查黑名单
-│   │   ├── card-codes/     # 点歌券API
-│   │   │   └── validate.post.ts     # 验证点歌券可用性
-│   │   ├── meow/           # MeoW账号绑定API
-│   │   │   ├── bind.post.ts         # 绑定MeoW账号
-│   │   │   └── unbind.post.ts       # 解绑MeoW账号
-│   │   ├── music/          # 音乐相关API
-│   │   │   ├── resolve-url.post.ts # 音乐播放链接统一解析
-│   │   │   ├── state.post.ts        # 音乐状态管理
-│   │   │   └── websocket.ts         # 音乐WebSocket连接
-│   │   ├── native-api/     # 原生音乐API
-│   │   │   ├── lyric/               # 歌词API
-│   │   │   │   └── tx.get.ts        # 腾讯音乐歌词
-│   │   │   ├── qq/                  # QQ音乐账号API
-│   │   │   │   ├── avatar.get.ts    # 获取QQ音乐头像
-│   │   │   │   ├── check-login.post.ts # 检查扫码登录情况
-│   │   │   │   └── login-qr.get.ts  # 获取登录二维码
-│   │   │   └── search/              # 搜索API
-│   │   │       ├── tx.get.ts        # 腾讯音乐搜索
-│   │   │       └── wy.get.ts        # 网易云音乐搜索
-│   │   ├── platform-config/  # 平台管理公开API
-│   │   │   └── index.get.ts      # 获取平台启用与排序配置
-│   │   ├── notifications/  # 通知系统API
-│   │   │   ├── [id]/                # 通知操作子目录
-│   │   │   │   └── read.post.ts     # 标记通知已读
-│   │   │   ├── [id].delete.ts       # 删除通知
-│   │   │   ├── clear-all.delete.ts  # 清空所有通知
-│   │   │   ├── important.get.ts      # 获取最早一条未读重要通知
-│   │   │   ├── index.ts             # 通知列表
-│   │   │   ├── meow/                # MeoW通知API
-│   │   │   │   ├── send-verification.post.ts # 发送验证码
-│   │   │   │   └── test.post.ts     # 测试通知
-│   │   │   ├── read-all.post.ts     # 标记所有已读
-│   │   │   ├── settings.post.ts     # 更新通知设置
-│   │   │   └── settings.ts          # 获取通知设置
-│   │   ├── open/           # 开放API（无需认证）
-│   │   │   ├── card-codes/          # 点歌券开放API
-│   │   │   │   └── delete.post.ts   # 删除点歌券（兼容不支持 DELETE body 的代理）
-│   │   │   ├── card-codes.delete.ts # 删除点歌券
-│   │   │   ├── card-codes.get.ts    # 获取点歌券列表
-│   │   │   ├── card-codes.patch.ts  # 更新点歌券
-│   │   │   ├── card-codes.post.ts   # 创建点歌券
-│   │   │   ├── songs/               # 歌曲相关开放API
-│   │   │   │   ├── mark-played.post.ts # 标记歌曲已播放（供外部调用）
-│   │   │   │   └── request.post.ts  # 使用个人集成令牌投稿歌曲
-│   │   │   ├── backup/              # 自动备份开放API
-│   │   │   │   └── auto.post.ts     # 触发自动备份（需 API Key）
-│   │   │   ├── schedules.get.ts     # 获取公开排期
-│   │   │   └── songs.get.ts         # 获取公开歌曲列表
-│   │   ├── play-times/     # 播放时间API
-│   │   │   └── index.ts             # 播放时间管理
-│   │   ├── request-times/  # 点歌时间API
-│   │   │   └── index.ts             # 点歌时间管理
-│   │   ├── progress/       # 进度条API
-│   │   │   ├── events.ts            # 进度事件
-│   │   │   └── id.ts                # 进度ID管理
-│   │   ├── proxy/          # 代理服务API
-│   │   │   └── image.get.ts         # 图片代理（解决HTTP/HTTPS混合内容及跨域问题）
-│   │   ├── semesters/      # 学期API
-│   │   │   ├── current.get.ts       # 获取当前学期
-│   │   │   └── options.get.ts       # 获取学期选项
-│   │   ├── site-config.get.ts       # 站点配置API
-│   │   ├── songs/          # 歌曲相关API
-│   │   │   ├── [id]/                # 歌曲详情操作
-│   │   │   │   ├── update.put.ts    # 更新歌曲信息
-│   │   │   │   └── voters.get.ts    # 获取投票人员
-│   │   │   ├── collaborators/       # 联合投稿管理
-│   │   │   │   └── reply.post.ts    # 处理联合投稿邀请
-│   │   │   ├── add.post.ts          # 添加歌曲
-│   │   │   ├── count.get.ts         # 歌曲统计
-│   │   │   ├── import.post.ts       # 导入歌曲
-│   │   │   ├── index.get.ts         # 歌曲列表
-│   │   │   ├── public.get.ts        # 公开歌曲列表
-│   │   │   ├── request.post.ts      # 点歌请求
-│   │   │   ├── replay.post.ts       # 提交重播申请
-│   │   │   ├── replay.delete.ts     # 撤回重播申请
-│   │   │   ├── submission-status.get.ts # 投稿状态
-│   │   │   ├── vote.post.ts         # 投票
-│   │   │   └── withdraw.post.ts     # 撤回歌曲
-│   │   ├── sys/            # 系统辅助API
-│   │   │   └── time.get.ts          # 获取校准后的服务器时间
-│   │   ├── system/         # 系统API
-│   │   │   ├── instance.get.ts      # 实例信息
-│   │   │   ├── location.get.ts      # 获取系统位置信息
-│   │   │   ├── reconnect.post.ts    # 重连数据库
-│   │   │   └── status.get.ts        # 系统状态
-│   │   ├── user/           # 用户相关API
-│   │   │   ├── 2fa/             # 2FA管理API
-│   │   │   │   ├── disable.post.ts  # 关闭双重认证
-│   │   │   │   ├── enable.post.ts   # 开启双重认证
-│   │   │   │   └── generate.post.ts # 生成双重认证密钥
-│   │   │   ├── api-keys/          # 个人集成令牌API
-│   │   │   │   ├── [id].delete.ts # 删除个人集成令牌
-│   │   │   │   ├── [id]/logs.get.ts # 获取个人集成令牌调用日志
-│   │   │   │   ├── index.get.ts   # 获取个人集成令牌列表
-│   │   │   │   └── index.post.ts  # 创建个人集成令牌
-│   │   │   ├── email/               # 用户邮箱管理
-│   │   │   │   ├── bind.post.ts     # 绑定邮箱
-│   │   │   │   ├── resend-verification.post.ts # 重发验证邮件
-│   │   │   │   ├── send-code.post.ts # 发送验证码
-│   │   │   │   ├── unbind.post.ts   # 解绑邮箱
-│   │   │   │   └── verify-code.post.ts # 验证邮箱验证码
-│   │   │   └── year-review.get.ts   # 获取年度回顾数据
-│   │   └── users/          # 用户API
-│   │       ├── meow/                # 用户MeoW相关子目录
-│   │       ├── social-accounts/     # 社交账号管理
-│   │       │   ├── meow.delete.ts   # 删除MeoW绑定
-│   │       │   └── meow.post.ts     # MeoW账号操作
-│   │       ├── search.get.ts        # 搜索用户
-│   │       └── social-accounts.get.ts # 获取社交账号
-│   ├── card-codes/         # 点歌券相关
-│   │   └── statuses.ts     # 点歌券状态枚举定义
-│   ├── config/             # 服务端配置
-│   │   └── constants.ts    # 风控阈值与时间窗口常量
-│   ├── error.ts            # 全局错误处理
-│   ├── middleware/         # 服务端中间件
-│   │   ├── 00.request-id.ts # 请求ID注入中间件
-│   │   ├── api-auth.ts     # API认证中间件
-│   │   ├── api-cors.ts     # API跨域中间件
-│   │   └── auth.ts         # 认证中间件
-│   ├── plugins/            # 服务端插件
-│   │   ├── 00.sentry.ts    # Sentry错误追踪插件
-│   │   ├── 01.pre-warm-ssr.ts # SSR预热插件
-│   │   ├── error-handler.ts # 错误处理插件
-│   │   └── redis-lifecycle.ts # Redis短期状态连接生命周期
-│   ├── services/           # 业务服务层
-│   │   ├── apiLogService.ts # API日志服务
-│   │   ├── autoBackupService.ts # 自动备份服务
-│   │   ├── cardCodeDeleteService.ts # 点歌券删除服务
-│   │   ├── cardCodeLifecycleService.ts # 点歌券生命周期服务
-│   │   ├── meowNotificationService.ts # MeoW通知服务
-│   │   ├── notificationService.ts # 通知服务
-│   │   ├── oauthConfigService.ts # OAuth提供商配置与状态服务
-│   │   ├── passwordSecurityService.ts # 密码操作审计与限流服务
-│   │   ├── securityService.ts # 安全服务
-│   │   ├── songRequestService.ts # 点歌投稿服务
-│   │   ├── smtpService.ts  # SMTP邮件服务
-│   │   └── userService.ts # 用户服务
-│   ├── utils/              # 服务端工具函数
-│   │   ├── admin-password-policy.ts # 管理员重置密码基础校验策略
-│   │   ├── apiError.ts     # 统一错误码抛出助手 createApiError
-│   │   ├── apiKeyUtils.ts  # API Key生成、哈希与校验
-│   │   ├── auth.ts         # 认证工具函数
-│   │   ├── auth-route-policy.ts # 强制改密期间的接口访问策略
-│   │   ├── bilibiliWbi.ts  # Bilibili WBI签名工具
-│   │   ├── captcha.ts      # 图形验证码生成工具
-│   │   ├── captchaStore.ts # 分布式短期状态与验证码哈希存储
-│   │   ├── card-code-delete-handler.ts # 点歌券删除开放API处理器
-│   │   ├── database-health.ts # 数据库健康检查
-│   │   ├── database-manager.ts # 数据库管理工具
-│   │   ├── geo.ts          # 地理位置工具
-│   │   ├── initial-password-policy.ts # 初始密码设置状态策略
-│   │   ├── important-notification-policy.ts # 重要通知发送与展示策略
-│   │   ├── notification-history-policy.ts # 通知批次引用、筛选与分页策略
-│   │   ├── instance-id.ts  # 实例ID管理工具
-│   │   ├── ip-utils.ts     # IP地址工具
-│   │   ├── jwt-enhanced.ts # JWT工具
-│   │   ├── log-manager.ts  # 日志管理工具
-│   │   ├── native_common.ts # 原生API通用工具
-│   │   ├── native_tx.ts    # 腾讯音乐原生API
-│   │   ├── native_wy.ts    # 网易云音乐原生API
-│   │   ├── oauth-providers.ts # OAuth提供商类型与纯函数工具
-│   │   ├── oauth-strategies.ts # OAuth策略配置
-│   │   ├── oauth-token.ts  # OAuth令牌工具
-│   │   ├── oauth.ts        # OAuth通用工具
-│   │   ├── permissions.js  # 权限系统配置
-│   │   ├── qq_music_sdk.ts # QQ音乐SDK调用封装
-│   │   ├── rateLimiter.ts  # 请求速率限制工具
-│   │   ├── redis.ts        # 可选Redis连接与命名空间工具
-│   │   ├── request-utils.ts # 请求处理通用工具
-│   │   ├── s3Client.ts     # S3 兼容存储客户端（AWS Signature V4）
-│   │   ├── scheduleReplayBinding.ts # 排期发布时履行并绑定重播申请
-│   │   ├── serverTime.ts   # 服务器时间工具
-│   │   ├── siteUtils.ts    # 站点工具函数
-│   │   ├── studentMask.ts  # 学生隐私工具
-│   │   ├── submissionLimit.ts # 投稿限额工具
-│   │   ├── system-settings-defaults.ts # 系统设置默认值
-│   │   ├── system-settings-helper.ts # 系统设置读取与强制改密判断工具
-│   │   ├── telemetry.ts    # 遥测与错误追踪工具
-│   │   ├── user.ts         # 用户相关工具函数
-│   │   ├── webauthn-config.ts # WebAuthn配置工具
-│   │   └── webauthn-token.ts # WebAuthn令牌工具
-│   └── tsconfig.json       # 服务端TypeScript配置
-├── scripts/               # 构建、部署与数据库维护脚本
-│   ├── build.js           # 输出环境变量解析结果并执行 Nuxt 构建
-│   └── redis-scan-legacy.js # 旧Redis业务缓存键dry-run扫描工具
-├── tests/                 # 自动化测试
-│   └── server/             # 服务端策略与安全测试
-│       ├── auth-route-policy.test.ts # 强制改密路由策略测试
-│       ├── important-notification-policy.test.ts # 重要通知策略测试
-│       ├── initial-password-policy.test.ts # 初始密码状态策略测试
-│       ├── notification-history-policy.test.ts # 通知批次引用、筛选与分页策略测试
-│       ├── oauth-state-cookie.test.ts # OAuth state Cookie 安全测试
-│       ├── password-policy.test.ts # 密码策略测试
-│       └── token-version-policy.test.ts # 令牌版本策略测试
-├── types/                 # TypeScript类型定义
-│   ├── global.d.ts         # 全局类型定义
-│   └── index.ts            # 通用类型定义
-├── .env.example           # 环境变量示例文件
-├── .gitignore             # Git忽略文件配置
-├── .vercelignore          # Vercel部署忽略文件
-├── docker-compose/        # Docker Compose配置目录
-├── docker-compose.yml     # Docker编排文件
-├── Dockerfile             # Docker构建文件
-├── drizzle.config.ts      # Drizzle配置文件
-├── flake.lock             # Nix flake锁定文件
-├── flake.nix              # Nix构建与NixOS模块配置
-├── LICENSE                # 开源许可证文件
-├── netlify.toml           # Netlify部署配置
-├── nuxt.config.ts         # Nuxt 4主配置文件
-├── package.json           # Node.js项目配置和依赖
-├── pnpm-workspace.yaml    # pnpm 依赖构建许可配置
-├── README.md              # 项目说明文档
-├── tsconfig.json          # TypeScript配置文件
-└── vercel.json            # Vercel部署配置
+├── public/                    # 静态文件目录（项目根）
+│   ├── assets/                # 静态资源
+│   ├── audio-match/           # 音频匹配资源
+│   ├── images/                # 图片资源
+│   │   └── beian.png          # 备案图标
+│   ├── themes/                # 主题图片（按主题分目录）
+│   │   ├── ClassicDark/       # 深色主题图片
+│   │   ├── ClassicLight/      # 亮色主题图片
+│   │   └── ModernLight/       # 现代浅色主题图片
+│   ├── favicon.ico            # 网站图标
+│   └── robots.txt             # 搜索引擎爬虫配置
+├── server/                    # 服务端代码（Nitro）
+│   ├── api/                   # API路由
+│   │   ├── api-enhanced/      # 网易云增强API代理
+│   │   │   └── netease/       # 网易云接口（歌单/歌词/个性化推荐等）
+│   │   │       └── [...path].ts
+│   │   ├── bilibili/          # 哔哩哔哩API
+│   │   │   ├── playurl.get.ts # 获取播放地址
+│   │   │   └── search.get.ts  # 搜索
+│   │   ├── music/             # 音乐API
+│   │   │   └── resolve-url.post.ts # 解析播放地址
+│   │   ├── native-api/        # 原生音乐API（网易云/QQ/咪咕）
+│   │   │   ├── lyric/         # 歌词接口（mg/tx）
+│   │   │   ├── migu/          # 咪咕播放地址
+│   │   │   ├── qq/            # QQ登录与头像
+│   │   │   └── search/        # 搜索（mg/tx/wy）
+│   │   ├── proxy/             # 代理接口
+│   │   │   └── image.get.ts   # 图片代理
+│   │   ├── sys/               # 系统接口
+│   │   │   └── time.get.ts    # 服务器时间
+│   │   └── system/            # 系统接口
+│   │       └── location.get.ts # 服务器位置检测
+│   ├── error.ts               # 全局错误处理
+│   ├── middleware/            # 服务端中间件
+│   │   ├── 00.request-id.ts   # 请求ID
+│   │   └── api-cors.ts        # CORS
+│   ├── plugins/               # Nitro插件
+│   │   └── 01.pre-warm-ssr.ts # SSR预热
+│   └── utils/                 # 服务端工具
+│       ├── apiError.ts        # 业务错误（createApiError）
+│       ├── bilibiliWbi.ts     # B站WBI签名
+│       ├── geo.ts             # 地理位置
+│       ├── native_common.ts   # 原生音乐API公共逻辑
+│       ├── native_tx.ts       # QQ音乐API
+│       ├── native_wy.ts       # 网易云API
+│       ├── qq_music_sdk.ts    # QQ音乐SDK
+│       ├── request-utils.ts   # 请求工具
+│       └── serverTime.ts      # 服务器时间（getServerTimestamp）
+└── drizzle.config.ts          # Drizzle ORM 配置
 ```
-
-### 目录说明
-
-#### 核心目录 (app/)
-
-- **`app/components/`**: Vue组件库，按功能模块组织
-  - **`Account/`**: 账号管理组件（社交账号绑定等）
-  - **`Admin/`**: 管理后台组件（排期、用户、数据分析等）
-  - **`Admin_Backup/`**: 管理组件备份目录
-  - **`AMLL/`**: Apple Music-Like Lyrics歌词播放器组件
-  - **`Auth/`**: 认证相关组件（登录、OAuth绑定等）
-  - **`Common/`**: 通用业务组件
-  - **`Notifications/`**: 通知系统组件
-  - **`Player/`**: 播放器相关组件
-  - **`Songs/`**: 歌曲相关组件（点歌、导入、歌单等）
-  - **`UI/`**: 通用UI组件（播放器、对话框、进度条等）
-  - **`year-review/`**: 年度回顾功能组件
-- **`app/pages/`**: 页面组件，Nuxt 4 自动路由
-- **`app/composables/`**: Vue 3组合式API，业务逻辑复用
-  - **`useTheme.ts`**: 主题管理 composable，支持深色/浅色主题切换与 localStorage 持久化
-- **`app/drizzle/`**: Drizzle ORM配置、数据库连接和迁移文件
-
-#### 配置目录 (app/)
-
-- **`app/assets/css/`**: 样式文件，支持CSS变量和主题
-- **`app/plugins/`**: Nuxt插件，扩展框架功能
-  - **`theme.client.ts`**: 主题初始化插件（客户端），恢复用户主题偏好、同步 `data-theme` attribute 和 `<meta name="theme-color">`
-- **`app/middleware/`**: 中间件，处理路由和认证
-- **`app/utils/`**: 客户端工具函数
-  - **`core/`**: 核心工具（安全等）
-  - **`lyric/`**: 歌词处理工具集
-
-#### 服务端目录 (server/)
-
-- **`server/api/`**: 服务端API，RESTful接口设计
-  - **`admin/`**: 管理员专用API（用户、排期、统计等）
-  - **`auth/`**: 认证相关API
-  - **`songs/`**: 歌曲管理API
-  - **`notifications/`**: 通知系统API
-  - **`open/`**: 公共API（无需认证）
-- **`server/config/`**: 服务端配置（常量、环境配置等）
-- **`server/middleware/`**: 服务端中间件（认证、日志等）
-- **`server/plugins/`**: 服务端插件（错误处理等）
-- **`server/services/`**: 业务逻辑服务层
-- **`server/utils/`**: 服务端工具函数
-
-#### 静态资源
-
-- **`public/`**: 静态文件
-- **`public/images/`**: 备案图标等与主题无关的图片
-- **`public/assets/`**: 不随主题切换的公共资源（如 `logo.png`）
-- **`public/themes/{ClassicDark,ClassicLight}/`**: 随主题切换的 SVG 图片资源（Logo、搜索图标、点赞图标）
-
-### 主题系统
-
-VoiceHub 采用 CSS 变量驱动的主题架构，支持深色与亮色两种主题模式，包含经典与现代两种设计风格。主题文件按功能模块组织在 `app/assets/css/themes/` 目录下：
-
-#### 目录结构
-
-```
-app/assets/css/themes/
-├── ClassicDark.css       # 深色主题设计变量（:root[data-theme="ClassicDark"]）
-├── ClassicLight.css      # 亮色主题设计变量（:root[data-theme="ClassicLight"]）
-└── ModernLight.css       # 现代浅色主题设计变量（:root[data-theme="ModernLight"]）
-```
-
-#### 架构说明
-
-- **CSS 变量分离**：每个主题在独立的 CSS 文件中定义 `:root[data-theme="主题名"]` 选择器，包含所有设计变量（颜色、背景、文字、边框等）
-- **引入方式**：`app/assets/css/main.css` 通过 `@import` 引入主题文件，各主题按需引入
-- **切换机制**：通过 `useTheme()` composable 和 `theme.client.ts` 插件实现主题切换与 localStorage 持久化
-
-#### 主题图片管理
-
-主题相关的图片资源：**SVG 图片**（随主题切换，存放在 `public/themes/{ClassicDark,ClassicLight,ModernLight}/`）
-
-- **SVG 主题图片存放位置**：`public/themes/ClassicLight/`（亮色主题）、`public/themes/ClassicDark/`（深色主题）和 `public/themes/ModernLight/`（现代浅色主题）
-- **管理方式**：SVG 图片通过 `useThemeImage()` composable 统一获取，PNG 图片直接使用静态路径
-- **使用示例**：
-  ```vue
-  <script setup>
-  import { useThemeImage } from '~/composables/useThemeImage'
-  const { getLogo, getSearchIcon, getThumbsUpIcon } = useThemeImage()
-  </script>
-  <template>
-    <img :src="getLogo()" alt="Logo" />
-    <img src="/assets/logo.png" alt="Logo PNG" />
-  </template>
-  ```
-- **同步规则**：新增主题时需在 `app/assets/css/themes/` 下创建对应的 CSS 文件，**同时**在 `public/themes/` 下创建对应的图片目录并放入 SVG 文件。如果只新增 CSS 主题而未同步图片，组件将无法加载主题图片。
-
-#### 自定义主题
-
-如需新增自定义主题：
-
-1. 在 `app/assets/css/themes/` 下创建新主题，如 `ocean.css`，使用 `:root[data-theme="ocean"]` 作为根选择器定义所有设计变量
-3. 在 `app/assets/css/main.css` 中添加对应的 `@import` 语句
-4. 在 `app/composables/useTheme.ts` 中将新主题 ID 加入 `Theme` 类型和 `THEMES` 数组
-5. 在 `public/themes/` 下创建对应主题的 SVG 图片文件夹（如 `public/themes/ocean/`），**放入与 `ClassicDark/` 和 `ClassicLight/` 相同的 SVG 图片**，否则使用该主题时组件无法加载主题图片。
 
 ## 使用说明
 
