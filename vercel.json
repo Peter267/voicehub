@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node scripts/deploy.js",
+  "buildCommand": "pnpm build",
   "installCommand": "pnpm install --frozen-lockfile || pnpm install",
   "headers": [
     {
