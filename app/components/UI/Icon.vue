@@ -162,6 +162,59 @@
       <line x1="17" x2="23" y1="9" y2="15" />
     </g>
 
+    <!-- 音量 2（播放中指示） -->
+    <g v-else-if="name === 'volume-2'">
+      <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    </g>
+
+    <!-- 登录图标 -->
+    <g v-else-if="name === 'log-in'">
+      <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+      <polyline points="10 17 15 12 10 7" />
+      <line x1="15" x2="3" y1="12" y2="12" />
+    </g>
+
+    <!-- 罗盘/发现图标 -->
+    <g v-else-if="name === 'compass'">
+      <circle cx="12" cy="12" r="10" />
+      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+    </g>
+
+    <!-- 实心心形/已收藏 -->
+    <path
+      v-else-if="name === 'heart-filled'"
+      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+      fill="currentColor"
+      stroke="none"
+    />
+
+    <!-- 音乐列表/歌单图标 -->
+    <g v-else-if="name === 'list-music'">
+      <path d="M21 15V6" />
+      <path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
+      <path d="M12 12H3" />
+      <path d="M16 6H3" />
+      <path d="M12 18H3" />
+    </g>
+
+    <!-- 展开/全屏图标 -->
+    <g v-else-if="name === 'expand' || name === 'maximize'">
+      <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+      <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+      <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+      <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+    </g>
+
+    <!-- 退出全屏图标 -->
+    <g v-else-if="name === 'minimize'">
+      <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+      <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+      <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+      <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
+    </g>
+
     <!-- 左箭头 -->
     <g v-else-if="name === 'chevron-left'">
       <polyline points="15,18 9,12 15,6" />
