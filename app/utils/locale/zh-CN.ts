@@ -3795,6 +3795,84 @@ export const admin = {
   }
 } as const
 
+// ==================== 音乐播放器（Melo） ====================
+export const music = {
+  navDiscover: '发现音乐',
+  navSearch: '搜索',
+  navMy: '我的音乐',
+  navSettings: '设置',
+  login: '登录',
+  loggedIn: '已登录',
+  loggedOut: '已退出登录',
+  loginSuccess: '登录成功',
+  welcomeSubtitle: '让音乐充满每一天',
+  welcomeFeatures: ['网易云 / QQ / 咪咕 / B站', 'Hi-Res · FLAC · 无损', 'AMLL 歌词', '本地歌单'],
+  loadingInit: '正在初始化...',
+  loadingEngine: '正在启动音乐引擎...',
+  loadingReady: '准备就绪，即将进入',
+  discoverTitle: '发现音乐',
+  discoverSubtitle: '探索好音乐，从今天开始',
+  searchPlaceholder: '搜索歌曲、歌手或专辑',
+  search: '搜索',
+  searching: '正在搜索...',
+  searchFailed: '搜索失败，请重试',
+  searchHint: '输入关键词开始搜索',
+  noResults: '未找到相关歌曲',
+  resultsCount: '共 {0} 首',
+  playAll: '播放全部',
+  recommended: '推荐歌单',
+  hotPlaylists: '热门歌单',
+  loading: '加载中...',
+  playingPlaylist: '正在播放歌单',
+  loadFailed: '加载失败',
+  searchPlatforms: [
+    { value: 'netease', label: '网易云' },
+    { value: 'tencent', label: 'QQ音乐' },
+    { value: 'migu', label: '咪咕' },
+    { value: 'bilibili', label: '哔哩哔哩' }
+  ],
+  songRow: {
+    newPlaylist: '新建歌单',
+    playlistName: '歌单名称',
+    addedToPlaylist: '已添加到歌单',
+    added: '已添加',
+    removed: '已移除'
+  },
+  fullPlayer: {
+    collapse: '收起',
+    fullscreen: '全屏',
+    noLyric: '暂无歌词',
+    playMode: '播放模式',
+    quality: '音质',
+    playlist: '播放列表',
+    noNext: '没有下一首',
+    noPrevious: '没有上一首'
+  },
+  playlistDrawer: {
+    queue: '播放队列',
+    emptyQueue: '队列空空如也'
+  },
+  my: {
+    favorites: '收藏',
+    playlists: '本地歌单',
+    history: '播放历史',
+    emptyFavorites: '还没有收藏任何歌曲',
+    emptyPlaylists: '还没有创建歌单',
+    emptyHistory: '还没有播放记录',
+    songs: (count: number) => `${count} 首`,
+    remove: '移除',
+    deletePlaylist: '删除歌单',
+    play: '播放',
+    back: '返回'
+  },
+  settings: {
+    title: '设置',
+    theme: '主题',
+    language: '语言',
+    quality: '音质设置'
+  }
+} as const
+
 // ==================== 主题 ====================
 export const theme = {
   select: '选择主题',

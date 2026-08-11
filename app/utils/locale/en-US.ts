@@ -3786,6 +3786,84 @@ export const admin = {
   }
 } as const
 
+// ==================== Music Player (Melo) ====================
+export const music = {
+  navDiscover: 'Discover',
+  navSearch: 'Search',
+  navMy: 'My Music',
+  navSettings: 'Settings',
+  login: 'Sign in',
+  loggedIn: 'Signed in',
+  loggedOut: 'Signed out',
+  loginSuccess: 'Signed in successfully',
+  welcomeSubtitle: 'LET MUSIC FILL EVERY DAY',
+  welcomeFeatures: ['Netease / QQ / Migu / Bilibili', 'Hi-Res · FLAC · Lossless', 'AMLL Lyrics', 'Local Playlists'],
+  loadingInit: 'Initializing...',
+  loadingEngine: 'Starting music engine...',
+  loadingReady: 'Ready, entering soon',
+  discoverTitle: 'Discover',
+  discoverSubtitle: 'Explore great music from today',
+  searchPlaceholder: 'Search songs, artists or albums',
+  search: 'Search',
+  searching: 'Searching...',
+  searchFailed: 'Search failed, please retry',
+  searchHint: 'Type a keyword to start searching',
+  noResults: 'No songs found',
+  resultsCount: '{0} songs',
+  playAll: 'Play All',
+  recommended: 'Recommended',
+  hotPlaylists: 'Trending',
+  loading: 'Loading...',
+  playingPlaylist: 'Playing playlist',
+  loadFailed: 'Load failed',
+  searchPlatforms: [
+    { value: 'netease', label: 'Netease' },
+    { value: 'tencent', label: 'QQ Music' },
+    { value: 'migu', label: 'Migu' },
+    { value: 'bilibili', label: 'Bilibili' }
+  ],
+  songRow: {
+    newPlaylist: 'New playlist',
+    playlistName: 'Playlist name',
+    addedToPlaylist: 'Added to playlist',
+    added: 'Added',
+    removed: 'Removed'
+  },
+  fullPlayer: {
+    collapse: 'Collapse',
+    fullscreen: 'Fullscreen',
+    noLyric: 'No lyrics',
+    playMode: 'Play mode',
+    quality: 'Quality',
+    playlist: 'Queue',
+    noNext: 'No next song',
+    noPrevious: 'No previous song'
+  },
+  playlistDrawer: {
+    queue: 'Queue',
+    emptyQueue: 'Queue is empty'
+  },
+  my: {
+    favorites: 'Favorites',
+    playlists: 'Local Playlists',
+    history: 'History',
+    emptyFavorites: 'No favorite songs yet',
+    emptyPlaylists: 'No playlists yet',
+    emptyHistory: 'No play history',
+    songs: (count: number) => `${count} songs`,
+    remove: 'Remove',
+    deletePlaylist: 'Delete playlist',
+    play: 'Play',
+    back: 'Back'
+  },
+  settings: {
+    title: 'Settings',
+    theme: 'Theme',
+    language: 'Language',
+    quality: 'Audio Quality'
+  }
+} as const
+
 // ==================== Theme ====================
 export const theme = {
   select: 'Choose theme',

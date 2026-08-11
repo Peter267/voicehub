@@ -274,6 +274,7 @@ export function useLocale() {
     audioPlayer: withFallback('audioPlayer'),
     composableErrors: withFallback('composableErrors'),
     songs: withFallback('songs'),
+    music: withFallback('music'),
     admin: withFallback('admin'),
     yearReview: withFallback('yearReview'),
     serverErrors: withFallback('serverErrors'),
